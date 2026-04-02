@@ -1,0 +1,31 @@
+/**:
+    ros__parameters:
+
+      pointCloudTopic: "rslidar_points"               # Point cloud data
+      imuTopic: "dog_imu_raw"                         # IMU data
+      lidarFrame: "rslidar"
+
+      N_SCAN: 16
+      Horizon_SCAN: 1800
+      downsampleRate: 1                          # default: 1. Downsample your data if too many points. i.e., 16 = 64 / 4, 16 = 16 / 1 
+      lidarMinRange: 0.2                           #  default: 1.      add by zzr 2220728
+      lidarMaxRange: 20.0
+
+      #Point cloud removal around the back of dog's body
+      removeWidth: 0.35 # Half the actual width
+      removeHeight: 1.0
+
+      extrinsicRot: [1.0, 0.0, 0.0,
+                      0.0, 1.0, 0.0,
+                      0.0, 0.0, 1.0]
+      extrinsicRPY: [1.0, 0.0, 0.0,
+                      0.0, 1.0, 0.0,
+                      0.0, 0.0, 1.0]
+      # Extrinsics (lidar -> IMU)
+      extrinsicTrans: [-0.46, 0.0, -0.15]  #5515雷达  
+       
+
+
+
+
+

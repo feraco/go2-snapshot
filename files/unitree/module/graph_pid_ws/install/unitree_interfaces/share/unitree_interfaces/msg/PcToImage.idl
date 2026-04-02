@@ -1,0 +1,35 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from unitree_interfaces/msg/PcToImage.msg
+// generated code does not contain a copyright notice
+
+#include "sensor_msgs/msg/Image.idl"
+
+module unitree_interfaces {
+  module msg {
+    @verbatim (language="comment", text=
+      "图片半长")
+    struct PcToImage {
+      float x;
+
+      @verbatim (language="comment", text=
+        "图片半宽")
+      float y;
+
+      @verbatim (language="comment", text=
+        "分辨率")
+      float res;
+
+      @verbatim (language="comment", text=
+        "像素点X坐标")
+      sequence<uint16> image_x;
+
+      @verbatim (language="comment", text=
+        "像素点y坐标")
+      sequence<uint16> image_y;
+
+      @verbatim (language="comment", text=
+        "编码后的图片数据")
+      sensor_msgs::msg::Image image;
+    };
+  };
+};

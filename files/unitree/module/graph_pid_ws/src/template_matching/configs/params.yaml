@@ -1,0 +1,45 @@
+/**:
+    ros__parameters:
+      savePCDDirectory: "xiepodock3.pcd" 
+      score: 0.4
+      success_count: 3     # 匹配成功次数   
+
+      # 定位补偿
+      compensate_flag: true  # 是否开始补偿
+      compensate_x: 0.0    # x方向   正负表方向 正：前进
+      compensate_y: 0.0    # y方向   正负表方向  zheng : zuo
+      compensate_z: 0.0  # z
+      compensate_roll: 0.0
+      compensate_pitch: 0.0
+      compensate_yaw: 0.0
+      
+      # Extrinsics (lidar -> IMU)
+      extrinsicTrans: [-0.46, 0.0, -0.15]  #5515雷达  
+      # extrinsicTrans: [-0.35, 0.0, -0.16]  #朗驰狗参数 
+
+      # 裁剪点云使用  需要和 save 中的参数一致
+      PointCloudRange: [-0.5, 3.0, -2.0, 2.0]     # -x,x,-y,y
+
+      #  # x方向  
+      pid_line_x_die: 0.05                                     # 死区设置（对姿态的容忍度）
+      pid_line_x_speed_max: 0.8                         # pid输出的速度上限  yaw方向
+      pid_line_x_limit_max: 0.8                   # yaw的pid积分上限   
+      pid_line_x_kp: 0.08                                      # pid 的 kp  
+      pid_line_x_ki: 0.04                                      # pid 的 ki        
+      pid_line_x_kd: 0.0                                      # pid 的 kd
+
+      #  # y方向  
+      pid_line_y_die: 0.05                                     # 死区设置（对姿态的容忍度）
+      pid_line_y_speed_max: 0.8                         # pid输出的速度上限  yaw方向
+      pid_line_y_limit_max: 0.8                   # yaw的pid积分上限   
+      pid_line_y_kp: 0.04                                      # pid 的 kp  
+      pid_line_y_ki: 0.02                                      # pid 的 ki        
+      pid_line_y_kd: 0.0                                      # pid 的 kd
+
+      #  # yaw方向  
+      pid_angle_die: 0.05                                     # 死区设置（对姿态的容忍度）
+      pid_angle_speed_max: 0.8                         # pid输出的速度上限  yaw方向
+      pid_angle_limit_max: 0.8                   # yaw的pid积分上限   
+      pid_angle_kp: 0.04                                      # pid 的 kp  
+      pid_angle_ki: 0.02                                      # pid 的 ki        
+      pid_angle_kd: 0.0                                      # pid 的 kd      

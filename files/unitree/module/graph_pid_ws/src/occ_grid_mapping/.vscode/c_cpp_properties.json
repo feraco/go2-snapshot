@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/opt/ros/foxy/include/**",
+        "/home/slam/backup/liosamros2_ws/src/lio_sam_ros2/include/**",
+        "/home/slam/backup/liosamros2_ws/src/nav2_costmap/include/**",
+        "/home/slam/backup/liosamros2_ws/src/nav2_mapserver/include/**",
+        "/home/slam/backup/liosamros2_ws/src/occ_grid_mapping/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

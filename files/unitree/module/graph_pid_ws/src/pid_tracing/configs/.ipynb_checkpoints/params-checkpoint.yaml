@@ -1,0 +1,158 @@
+/**:
+    ros__parameters:
+
+# pid_tracing 节点
+
+
+# 通用部分：
+
+      pid_tracing/debug: true # false # true                   # 是否 进入 调试 模式
+      pid_tracing/abnormaldistance: 0.7                         # 狗当前位置到起始点  大于该距离时  认为 发布的点位不正常
+
+# 关于速度设置部分：
+
+      pid_tracing/expect_vel: 1.0                 # float 当当前点与目标点距离1m  使用期望速度  max: 1.2 m/s    min: 0 m/s
+      pid_tracing/vel_max_distance: 2.0           # 当前位置距离目标点小于这个距离将不再使用最大期望速度   默认： 1.0 m
+      pid_tracing/smooth_flag: true               # 速度平滑器     true： 开启    false : 关闭   (暂时没用，因为没加)
+
+# 障碍物部分：
+
+      pid_tracing/sleep_wait: 5                   # int 障碍物持续阻碍的总时间  单位：s
+      pid_tracing/sleep_time: 5                   # int 每次遇到障碍物的睡眠时间 单位：s
+
+      # 关于障碍物内外圈示意图：(0、1、2属于内圈，3、4、5属于外圈)
+      # /*********************************************
+      #     ---------   2 3
+      #     | 狗身体 |   1 4      --前进方向--> 
+      #     ---------   0 5
+      #                 | |
+      #             障碍物判断顺序
+      # *********************************************/
+      pid_tracing/obstacle_threshold_in_0: 200          # int 内圈0号线障碍物阈值(某处数据大于这个值则代表有障碍物)  max: 255    min: 0 
+      pid_tracing/obstacle_threshold_in_1: 200          # int 内圈1号线障碍物阈值(某处数据大于这个值则代表有障碍物)  max: 255    min: 0 
+      pid_tracing/obstacle_threshold_in_2: 200          # int 内圈2号线障碍物阈值(某处数据大于这个值则代表有障碍物)  max: 255    min: 0 
+      
+      pid_tracing/obstacle_threshold_out_3: 200         # int 外圈3号线障碍物阈值(某处数据大于这个值则代表有障碍物)  max: 255    min: 0 
+      pid_tracing/obstacle_threshold_out_4: 200         # int 外圈4号线障碍物阈值(某处数据大于这个值则代表有障碍物)  max: 255    min: 0 
+      pid_tracing/obstacle_threshold_out_5: 200         # int 外圈5号线障碍物阈值(某处数据大于这个值则代表有障碍物)  max: 255    min: 0 
+
+# 控制参数调整部分：(控制逻辑是采取的状态机跳转处理)
+      
+      # 状态 0 ： 控制朝向目标点
+      pid_tracing/zero_die: 0.05                            # 死区设置（对姿态的容忍度）
+      pid_tracing/zero_pid_yaw_speed_max: 0.8                     # pid输出的速度上限 yaw  (弧度)
+      pid_tracing/zero_pid_yaw_limit_max: 0.8                       # yaw的pid积分上限   
+      pid_tracing/zero_kp: 0.4                              # pid 的 kp    
+      pid_tracing/zero_ki: 0.15                              # pid 的 ki        
+      pid_tracing/zero_kd: 0.15                              # pid 的 kd
+      
+      # 状态 1 ： 路径对齐
+      pid_tracing/one_die: 0.05                             # 死区设置（对姿态的容忍度）
+      pid_tracing/one_pid_y_speed_max: 0.3                        # pid输出的速度上限  y方向
+      pid_tracing/one_pid_y_limit_max: 0.8                       # y的pid积分上限   
+      pid_tracing/one_kp: 0.2                               # pid 的 kp        
+      pid_tracing/one_ki: 0.15                               # pid 的 ki        
+      pid_tracing/one_kd: 0.15                               # pid 的 kd
+
+      # 状态 2 ： 进行巡线追踪
+      pid_tracing/two_target_die: 0.05                          # 目标点死区设置  (到目标点的容忍度)
+      pid_tracing/two_obstacle_check_in: 2.0                    # 内圈障碍物检测范围   到目标点的距离小于该值时，则只检测内圈  单位：M
+      #  # x方向 使用期望速度的时候
+      pid_tracing/two_vel_die: 0.01                             # pid输出的速度死区
+      pid_tracing/two_vel_speed_max: 1.0                             # pid输出的速度上限   m/s
+      pid_tracing/two_vel_limit_max: 1.0                       # y的pid积分上限   
+      pid_tracing/two_vel_kp: 0.4                              # pid 的 kp        
+      pid_tracing/two_vel_ki: 0.15                              # pid 的 ki
+      pid_tracing/two_vel_kd: 0.15                              # pid 的 kd
+      #  # x方向  快到终点时(由vel_max_distance决定) 不再使用期望速度时
+      pid_tracing/two_tracing_x_die: 0.03                       # pid输出的速度死区
+      pid_tracing/two_tracing_x_speed_max: 0.8                       # pid输出的速度上限   
+      pid_tracing/two_tracing_x_limit_max: 0.8                       # y的pid积分上限   
+      pid_tracing/two_tracing_x_kp: 0.4                        # pid 的 kp        
+      pid_tracing/two_tracing_x_ki: 0.15                        # pid 的 ki
+      pid_tracing/two_tracing_x_kd: 0.15                        # pid 的 kd
+      #  # y方向  
+      pid_tracing/two_tracing_y_die: 0.05                       # pid输出的速度死区
+      pid_tracing/two_tracing_y_speed_max: 0.5                       # pid输出的速度上限   
+      pid_tracing/two_tracing_y_limit_max: 0.8            # yaw的pid积分上限   
+      pid_tracing/two_tracing_y_kp: 0.4                        # pid 的 kp  
+      pid_tracing/two_tracing_y_ki: 0.15                        # pid 的 ki
+      pid_tracing/two_tracing_y_kd: 0.15                        # pid 的 kd
+      #  # y方向  快到终点时(由vel_max_distance决定) 
+      pid_tracing/two_tracing_y_die1: 0.03                       # pid输出的速度死区
+      pid_tracing/two_tracing_y_speed_max1: 0.5                       # pid输出的速度上限   
+      pid_tracing/two_tracing_y_limit_max1: 0.8            # yaw的pid积分上限   
+      pid_tracing/two_tracing_y_kp1: 0.4                        # pid 的 kp  
+      pid_tracing/two_tracing_y_ki1: 0.15                        # pid 的 ki
+      pid_tracing/two_tracing_y_kd1: 0.15                        # pid 的 kd
+      #  # yaw方向  
+      pid_tracing/two_tracing_yaw_die: 0.03                 # yaw输出的速度死区
+      pid_tracing/two_tracing_yaw_speed_max: 0.10           # yaw输出的速度上限   
+      pid_tracing/two_tracing_yaw_limit_max: 0.5            # yaw的pid积分上限   
+      pid_tracing/two_tracing_yaw_kp: 0.05                  # kp
+      pid_tracing/two_tracing_yaw_ki: 0.08                  # ki
+      pid_tracing/two_tracing_yaw_kd: 0.15                  # kd
+
+
+      #  步骤 3 ： 进行最后姿态调整
+      #  # x方向  
+      pid_tracing/three_tracing_x_die: 0.05                       # pid输出的速度死区
+      pid_tracing/three_tracing_x_speed_max: 0.8                       # pid输出的速度上限
+      pid_tracing/three_tracing_x_limit_max: 0.8                       # yaw的pid积分上限   
+      pid_tracing/three_tracing_x_kp: 0.2                        # pid 的 kp        
+      pid_tracing/three_tracing_x_ki: 0.1                        # pid 的 ki
+      pid_tracing/three_tracing_x_kd: 0.0                        # pid 的 kd
+
+      #  # y方向     
+      pid_tracing/three_tracing_y_die: 0.05                       # pid输出的速度死区
+      pid_tracing/three_tracing_y_speed_max: 0.8                       # pid输出的速度上限
+      pid_tracing/three_tracing_y_limit_max: 0.8                       # yaw的pid积分上限   
+      pid_tracing/three_tracing_y_kp: 0.2                        # pid 的 kp        
+      pid_tracing/three_tracing_y_ki: 0.1                        # pid 的 ki
+      pid_tracing/three_tracing_y_kd: 0.0                        # pid 的 kd
+
+      #  # yaw方向  
+      pid_tracing/three_yaw_die: 0.03                                     # 死区设置（对姿态的容忍度）
+      pid_tracing/three_yaw_speed_max: 0.8                         # pid输出的速度上限  yaw方向
+      pid_tracing/three_yaw_limit_max: 0.8                   # yaw的pid积分上限   
+      pid_tracing/three_yaw_kp: 0.2                                      # pid 的 kp  
+      pid_tracing/three_yaw_ki: 0.1                                      # pid 的 ki        
+      pid_tracing/three_yaw_kd: 0.15                                      # pid 的 kd
+
+      #  步骤 4 ： start x y点对齐
+      #  # x方向  
+      pid_tracing/four_tracing_x_die: 0.05                       # pid输出的速度死区
+      pid_tracing/four_tracing_x_speed_max: 0.5                       # pid输出的速度上限
+      pid_tracing/four_tracing_x_limit_max: 0.8                       # yaw的pid积分上限   
+      pid_tracing/four_tracing_x_kp: 0.4                        # pid 的 kp        
+      pid_tracing/four_tracing_x_ki: 0.15                        # pid 的 ki
+      pid_tracing/four_tracing_x_kd: 0.15                        # pid 的 kd
+
+      #  # y方向     
+      pid_tracing/four_tracing_y_die: 0.05                       # pid输出的速度死区
+      pid_tracing/four_tracing_y_speed_max: 0.5                       # pid输出的速度上限
+      pid_tracing/four_tracing_y_limit_max: 0.8                       # yaw的pid积分上限   
+      pid_tracing/four_tracing_y_kp: 0.4                        # pid 的 kp        
+      pid_tracing/four_tracing_y_ki: 0.15                        # pid 的 ki
+      pid_tracing/four_tracing_y_kd: 0.15                        # pid 的 kd
+
+      #  步骤 5 ： end x y点对齐
+      #  # x方向  
+      pid_tracing/five_tracing_x_die: 0.05                       # pid输出的速度死区
+      pid_tracing/five_tracing_x_speed_max: 0.5                       # pid输出的速度上限
+      pid_tracing/five_tracing_x_limit_max: 0.8                       # yaw的pid积分上限   
+      pid_tracing/five_tracing_x_kp: 0.4                        # pid 的 kp        
+      pid_tracing/five_tracing_x_ki: 0.15                        # pid 的 ki
+      pid_tracing/five_tracing_x_kd: 0.15                        # pid 的 kd
+
+      #  # y方向     
+      pid_tracing/five_tracing_y_die: 0.05                       # pid输出的速度死区
+      pid_tracing/five_tracing_y_speed_max: 0.5                       # pid输出的速度上限
+      pid_tracing/five_tracing_y_limit_max: 0.8                       # yaw的pid积分上限   
+      pid_tracing/five_tracing_y_kp: 0.4                        # pid 的 kp        
+      pid_tracing/five_tracing_y_ki: 0.15                        # pid 的 ki
+      pid_tracing/five_tracing_y_kd: 0.15                        # pid 的 kd
+
+# tocharge节点
+
+      tocharge/distance: -2.40                          # 移动距离  正负表示移动方向 + ： 前进  -：后退

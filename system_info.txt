@@ -1,0 +1,86 @@
+Linux ubuntu 5.10.104-tegra #1 SMP PREEMPT Sun Mar 19 07:55:28 PDT 2023 aarch64 aarch64 aarch64 GNU/Linux
+---
+processor	: 0
+model name	: ARMv8 Processor rev 1 (v8l)
+BogoMIPS	: 62.50
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp uscat ilrcpc flagm
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd42
+CPU revision	: 1
+
+processor	: 1
+model name	: ARMv8 Processor rev 1 (v8l)
+BogoMIPS	: 62.50
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp uscat ilrcpc flagm
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd42
+CPU revision	: 1
+
+---
+              total        used        free      shared  buff/cache   available
+Mem:          7.2Gi       2.2Gi       2.2Gi        22Mi       2.7Gi       4.7Gi
+Swap:         3.6Gi          0B       3.6Gi
+---
+NAME         MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+loop0          7:0    0    16M  1 loop 
+zram0        251:0    0 611.4M  0 disk [SWAP]
+zram1        251:1    0 611.4M  0 disk [SWAP]
+zram2        251:2    0 611.4M  0 disk [SWAP]
+zram3        251:3    0 611.4M  0 disk [SWAP]
+zram4        251:4    0 611.4M  0 disk [SWAP]
+zram5        251:5    0 611.4M  0 disk [SWAP]
+nvme0n1      259:0    0 238.5G  0 disk 
+├─nvme0n1p1  259:1    0 237.7G  0 part /
+├─nvme0n1p2  259:2    0    64M  0 part 
+├─nvme0n1p3  259:3    0   448K  0 part 
+├─nvme0n1p4  259:4    0    32M  0 part 
+├─nvme0n1p5  259:5    0    64M  0 part 
+├─nvme0n1p6  259:6    0   448K  0 part 
+├─nvme0n1p7  259:7    0    32M  0 part 
+├─nvme0n1p8  259:8    0    80M  0 part 
+├─nvme0n1p9  259:9    0   512K  0 part 
+├─nvme0n1p10 259:10   0   300M  0 part 
+├─nvme0n1p11 259:11   0    64M  0 part 
+├─nvme0n1p12 259:12   0    80M  0 part 
+├─nvme0n1p13 259:13   0   512K  0 part 
+└─nvme0n1p14 259:14   0    64M  0 part 
+---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: dummy0: <BROADCAST,NOARP> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether 96:0b:02:3d:19:ba brd ff:ff:ff:ff:ff:ff
+3: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 48:b0:2d:e9:f7:a4 brd ff:ff:ff:ff:ff:ff
+    altname enP8p1s0
+    inet 192.168.123.170/16 brd 192.168.255.255 scope global noprefixroute eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::e040:c58c:1f4a:4669/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+4: l4tbr0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether 1a:da:05:a7:b3:ed brd ff:ff:ff:ff:ff:ff
+5: rndis0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc pfifo_fast master l4tbr0 state DOWN group default qlen 1000
+    link/ether 1a:da:05:a7:b3:ed brd ff:ff:ff:ff:ff:ff
+6: usb0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc pfifo_fast master l4tbr0 state DOWN group default qlen 1000
+    link/ether 1a:da:05:a7:b3:ef brd ff:ff:ff:ff:ff:ff
+7: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 6c:1f:f7:7f:cf:e7 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.30.110/24 brd 192.168.30.255 scope global dynamic noprefixroute wlan0
+       valid_lft 85356sec preferred_lft 85356sec
+    inet6 fe80::77:420a:29a4:565b/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+8: br-6f62002f57ef: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default 
+    link/ether 02:42:c4:4d:18:c7 brd ff:ff:ff:ff:ff:ff
+    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-6f62002f57ef
+       valid_lft forever preferred_lft forever
+9: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default 
+    link/ether 02:42:34:b9:c8:bb brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever

@@ -1,0 +1,10 @@
+[Unit]
+Description=Unitree Upgrade Server
+
+[Service]
+Restart=always
+RestartSec=5s
+ExecStart=/usr/bin/python3 /upgradePythonServer/server.py 
+
+[Install]
+WantedBy=multi-user.target

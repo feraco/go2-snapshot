@@ -1,0 +1,32 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/unitree/z_test_ws/pid_dog_ws/install/unitree_interfaces/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/install/nav2_costmap/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/install/lio_sam_ros2/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/install/graph_msg/include/**",
+        "/opt/ros/foxy/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/dog_control/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/graph_msg/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/graph_process/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/lio_sam_ros2/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/nav2_costmap/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/occ_grid_mapping/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/pid_tracing/include/**",
+        "/home/unitree/z_test_ws/pid_dog_ws/src/template_matching/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

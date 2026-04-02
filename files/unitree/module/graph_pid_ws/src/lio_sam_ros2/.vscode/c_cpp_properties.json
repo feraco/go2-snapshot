@@ -1,0 +1,50 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/opt/ros/foxy/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/custom_interface/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/dog_control/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/lio_sam_ros2/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_amcl/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_behavior_tree/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_bt_navigator/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_controller/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_core/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_costmap_2d/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_dwb_controller/costmap_queue/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_dwb_controller/dwb_core/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_dwb_controller/dwb_critics/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_dwb_controller/dwb_plugins/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_dwb_controller/nav_2d_utils/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_lifecycle_manager/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_map_server/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_navfn_planner/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_planner/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_recoveries/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_regulated_pure_pursuit_controller/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_rviz_plugins/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_util/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_voxel_grid/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/nav2_waypoint_follower/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/navigation2/smac_planner/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/occ_grid_mapping/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/teb/costmap_converter-ros2/costmap_converter/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/teb/teb_local_planner-foxy-devel/teb_local_planner/include/**",
+        "/media/slam/ZZR/Unitree_Information/代码版本管理/ROS2/20221227/ros2_ws/src/template_matching/include/**",
+        "include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

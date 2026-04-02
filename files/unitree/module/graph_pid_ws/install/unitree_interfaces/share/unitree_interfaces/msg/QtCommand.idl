@@ -1,0 +1,57 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from unitree_interfaces/msg/QtCommand.msg
+// generated code does not contain a copyright notice
+
+#include "std_msgs/msg/String.idl"
+
+module unitree_interfaces {
+  module msg {
+    struct QtCommand {
+      uint8 command;
+
+      std_msgs::msg::String seq;
+
+      uint8 attribute;
+
+      sequence<uint16> floor_index;
+
+      sequence<uint16> pcdmap_index;
+
+      sequence<uint16> topomap_index;
+
+      sequence<uint16> node_edge_name;
+
+      @verbatim (language="comment", text=
+        "四元数")
+      float quaternion_x;
+
+      float quaternion_y;
+
+      float quaternion_z;
+
+      float quaternion_w;
+
+      @verbatim (language="comment", text=
+        "欧拉角")
+      float euler_roll;
+
+      float euler_pitch;
+
+      float euler_yaw;
+
+      @verbatim (language="comment", text=
+        "平移量")
+      float translation_x;
+
+      float translation_y;
+
+      float translation_z;
+
+      @verbatim (language="comment", text=
+        "备用指令")
+      sequence<uint16> state_1;
+
+      sequence<float> state_2;
+    };
+  };
+};

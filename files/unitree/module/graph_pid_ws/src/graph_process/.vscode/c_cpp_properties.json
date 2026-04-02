@@ -1,0 +1,32 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/slam/graph_pid_ws/install/unitree_interfaces/include/**",
+        "/home/slam/graph_pid_ws/install/nav2_costmap/include/**",
+        "/home/slam/graph_pid_ws/install/lio_sam_ros2/include/**",
+        "/home/slam/graph_pid_ws/install/hesai_lidar/include/**",
+        "/home/slam/graph_pid_ws/install/graph_msg/include/**",
+        "/opt/ros/foxy/include/**",
+        "/home/slam/graph_pid_ws/src/dog_control/include/**",
+        "/home/slam/graph_pid_ws/src/graph_msg/include/**",
+        "/home/slam/graph_pid_ws/src/graph_process/include/**",
+        "/home/slam/graph_pid_ws/src/lio_sam_ros2/include/**",
+        "/home/slam/graph_pid_ws/src/nav2_costmap/include/**",
+        "/home/slam/graph_pid_ws/src/pid_tracing/include/**",
+        "/home/slam/graph_pid_ws/src/template_matching/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

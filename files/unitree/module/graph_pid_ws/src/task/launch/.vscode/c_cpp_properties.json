@@ -1,0 +1,35 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/unitree/graph_pid_ws/install/unitree_interfaces/include/**",
+        "/home/unitree/graph_pid_ws/install/multimap_server_msg/include/**",
+        "/home/unitree/cyclonedds_ws/install/rmw_cyclonedds_cpp/include/**",
+        "/opt/ros/foxy/include/**",
+        "/home/unitree/graph_pid_ws/src/dog_control/include/**",
+        "/home/unitree/graph_pid_ws/src/graph_msg/include/**",
+        "/home/unitree/graph_pid_ws/src/graph_process/include/**",
+        "/home/unitree/graph_pid_ws/src/keyboard_control/include/**",
+        "/home/unitree/graph_pid_ws/src/lio_sam_ros2/include/**",
+        "/home/unitree/graph_pid_ws/src/loop_run/include/**",
+        "/home/unitree/graph_pid_ws/src/nav2_costmap/include/**",
+        "/home/unitree/graph_pid_ws/src/nav2_planner_astar/include/**",
+        "/home/unitree/graph_pid_ws/src/occ_grid_mapping/include/**",
+        "/home/unitree/graph_pid_ws/src/pid_tracing/include/**",
+        "/home/unitree/graph_pid_ws/src/tasknode/include/**",
+        "/home/unitree/graph_pid_ws/src/template_matching/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

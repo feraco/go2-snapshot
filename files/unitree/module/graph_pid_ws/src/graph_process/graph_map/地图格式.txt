@@ -1,0 +1,10 @@
+边格式：
+    edge_name node_a_name node_b_name weight Edge_dog_state_ Edge_dog_back_ Edge_dog_speed Edge_state_ Edge_state_1_ Edge_state_2_   Edge_state_3_    Edge_state_4_ 
+    边名称 点a名称 点b名称   权重    狗步态(0：普通 3：爬楼梯) 狗倒退状态(0：普通 1：倒退运行) 狗速度 边状态(暂时不用) 边状态1(暂时不用) 边状态2(暂时不用)  边状态3(暂时不用) 边状态4(暂时不用)
+    0	   0	     1	 2.22299	0	                    0	                      1	    0               0               0               0              0
+inFile<<m_pEdge_list[i].name<<"\t"<<m_pEdge_list[i].m_iNodeIndexA<<"\t"<<m_pEdge_list[i].m_iNodeIndexB<<"\t"<<m_pEdge_list[i].m_iWeightValue<<"\t"
+        <<m_pEdge_list[i].dog_state_<<"\t"<<m_pEdge_list[i].dog_back_<<"\t"<<m_pEdge_list[i].dog_speed_<<"\t"<<m_pEdge_list[i].edge_state_<<"\t"
+        <<m_pEdge_list[i].edge_state_1_<<"\t"<<m_pEdge_list[i].edge_state_2_<<"\t"<<m_pEdge_list[i].edge_state_3_<<"\t"<<m_pEdge_list[i].edge_state_4_<<"\n";
+点格式
+    点名称    x坐标       y坐标    z坐标   yaw值   点性质(0：普通 1：充电点 2:充电准备点 3:门点 4：楼层点) 门点id号 楼层点id 点性质2
+     0  -0.294921	0.176515	0.1 -0.0693241	        0                                  0    0       0
